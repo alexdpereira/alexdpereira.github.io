@@ -1,230 +1,599 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Citricultura - Pragas e Doenças</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #121212;
-            color: #ffffff;
-        }
-        header {
-            background-color: #1E1E1E;
-            color: #00FF7F;
-            padding: 2em 0;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-        }
-        nav {
-            background: #333;
-            color: white;
-            padding: 1em;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav a {
-            color: #00FF7F;
-            margin: 0 1em;
-            text-decoration: none;
-            font-weight: bold;
-            transition: color 0.3s;
-        }
-        nav a:hover {
-            color: #FFFFFF;
-        }
-        section {
-            padding: 3em 2em;
-            background-color: #1E1E1E;
-            margin: 1em 0;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-            text-align: center; /* Centraliza o conteúdo das seções */
-        }
-        .doenca {
-            border: 1px solid #333;
-            padding: 1em;
-            margin: 2em 0;
-            background-color: #2E2E2E;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .doenca img {
-            max-width: 100%; /* Todas as imagens ocupam a largura máxima do contêiner */
-            height: auto; /* Altura automática para manter a proporção */
-            display: block;
-            margin: 0 auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-        }
-        footer {
-            background-color: #1E1E1E;
-            color: #00FF7F;
-            text-align: center;
-            padding: 1em 0;
-            position: relative;
-            bottom: 0;
-            width: 100%;
-            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.3);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitossanidade dos Citros — Alex Dalpim Pereira</title>
+<meta name="description" content="Fichas fitossanitárias das principais doenças dos citros, com fotos de sintomas, chave de diagnóstico e ferramentas de campo. Por Alex Dalpim Pereira, Engenheiro Agrônomo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#04120E; --ink-2:#08201A; --card:#0C2721; --card-2:#103128;
+  --line:rgba(201,242,77,.16); --line-2:rgba(255,138,31,.28);
+  --sand:#E9EFE7; --dim:#9DB3A7;
+  --laranja:#FF8A1F; --lima:#C9F24D; --alerta:#FF5C46;
+  --r:18px; --maxw:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--ink);color:var(--sand);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(62vw 52vh at 80% -12%,rgba(255,138,31,.20),transparent 62%),
+             radial-gradient(52vw 42vh at 2% 12%,rgba(201,242,77,.10),transparent 66%)}
+main,nav,footer{position:relative;z-index:1}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.04;margin:0}
+h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.85rem,3.6vw,2.8rem);letter-spacing:-.02em}
+h3{font-size:1.3rem;letter-spacing:-.01em;font-weight:600}
+p{margin:0 0 1rem;color:var(--dim)}
+.lead{color:var(--sand);font-size:1.06rem}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.73rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lima);margin:0 0 .9rem;display:flex;align-items:center;gap:.7rem}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
+section{padding:clamp(3.2rem,7vw,5.5rem) 0}
+.sec-head{max-width:60ch;margin-bottom:2rem}
 
-        /* Estilo adicional para ajustar o tamanho do iframe */
-        .iframe-container {
-            position: relative;
-            overflow: hidden;
-            padding-top: 56.25%; /* Proporção de 16:9 para o iframe */
-        }
-        .iframe-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+/* nav */
+.nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(4,18,14,.8);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:.8rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.brand span{width:10px;height:10px;border-radius:50%;background:var(--laranja);box-shadow:0 0 12px var(--laranja)}
+.links{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+.links a{font-size:.87rem;text-decoration:none;color:var(--dim);padding:.45rem .7rem;border-radius:999px;transition:.2s}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--lima)}
+.burger{margin-left:auto;display:none;background:none;border:1px solid var(--line);color:var(--sand);border-radius:10px;padding:.5rem .75rem;font:500 .9rem 'IBM Plex Sans',sans-serif}
 
-        /* Estilo para centralizar imagem e título da seção Sobre Mim */
-        #sobre img {
-            display: block;
-            margin: 0 auto 1em; /* Centraliza a imagem */
-            border-radius: 50%; /* Bordas arredondadas para a imagem circular */
-            width: 300px; /* Ajuste o tamanho conforme necessário */
-            height: 300px;
-            object-fit: cover; /* Evita distorção da imagem */
-        }
+/* hero */
+.hero{padding-top:clamp(2.2rem,5vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1 em{font-style:normal;color:var(--laranja)}
+.hero .lead{max-width:47ch;font-size:1.1rem}
+.cta-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;padding:.8rem 1.3rem;border-radius:999px;font-weight:600;font-size:.93rem;transition:.2s}
+.btn-1{background:var(--laranja);color:#20100B}
+.btn-1:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,138,31,.32)}
+.btn-2{border:1px solid var(--line);color:var(--sand)}
+.btn-2:hover{border-color:var(--lima);color:var(--lima)}
+.scanner{position:relative;aspect-ratio:1;max-width:390px;width:100%;margin-inline:auto}
+.scanner svg{width:100%;height:100%;overflow:visible}
+.ring{transform-origin:50% 50%;animation:spin 22s linear infinite}
+.ring-2{animation:spin 34s linear infinite reverse}
+.sweep{transform-origin:50% 50%;animation:spin 6s linear infinite;opacity:.75}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:9px;fill:var(--dim);letter-spacing:.14em}
 
-        /* Estilo para os ícones de redes sociais */
-        .social-icons {
-            margin-top: 1em;
-            text-align: center; /* Centraliza os ícones */
-        }
-        .social-icons a {
-            margin: 0 10px; /* Espaçamento entre os ícones */
-            display: inline-block;
-            transition: transform 0.3s ease-in-out;
-        }
-        .social-icons img {
-            width: 30px; /* Tamanho inicial dos ícones */
-            height: auto;
-            border-radius: 50%; /* Manter bordas arredondadas */
-        }
-        .social-icons img:hover {
-            transform: scale(1.1); /* Efeito de escala ao passar o mouse */
-        }
+/* faixa de números */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:3rem}
+.strip div{background:var(--ink-2);padding:1.2rem 1.3rem}
+.strip b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.9rem;font-weight:800;color:var(--laranja);line-height:1}
+.strip span{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-top:.45rem}
 
-        /* Media query para ajustes em dispositivos móveis */
-        @media (max-width: 768px) {
-            .doenca {
-                max-width: 90%; /* Limita a largura do contêiner das doenças para evitar que fiquem muito largas */
-                margin: 2em auto; /* Centraliza o contêiner das doenças na tela */
-            }
+/* sobre */
+.sobre{display:grid;grid-template-columns:270px 1fr;gap:2.5rem;align-items:start}
+.avatar{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#143526,#0A211A)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.creds{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.55rem}
+.creds li{display:flex;gap:.9rem;align-items:baseline;padding-bottom:.55rem;border-bottom:1px dashed var(--line);font-size:.95rem;color:var(--sand)}
+.creds b{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--lima);letter-spacing:.14em;min-width:108px;text-transform:uppercase;font-weight:500}
 
-            /* Ajustes específicos para as imagens das doenças */
-            .doenca img {
-                max-width: calc(100vw - 30px); /* Ajuste para largura total menos margens */
-                height: auto;
-            }
-        }
-    </style>
+/* chave */
+.key{border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;background:linear-gradient(180deg,rgba(201,242,77,.05),transparent);margin-bottom:2rem}
+.key-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.key-row+.key-row{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed var(--line)}
+.key-label{font-family:'IBM Plex Mono',monospace;font-size:.69rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);min-width:118px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--dim);font:500 .85rem/1 'IBM Plex Sans',sans-serif;padding:.55rem .95rem;border-radius:999px;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--sand);border-color:var(--lima)}
+.chip[aria-pressed="true"]{background:var(--lima);color:#0B1A06;border-color:var(--lima)}
+.count{font-family:'IBM Plex Mono',monospace;font-size:.77rem;color:var(--dim);margin-left:auto}
+
+/* fichas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.5rem}
+.ficha{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:.25s}
+.ficha:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.ficha[hidden]{display:none}
+.media{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 100% at 30% 0%,#17392C,#0A211A);overflow:hidden}
+.media .art{position:absolute;inset:0;width:100%;height:100%}
+.media .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.media figcaption{position:absolute;left:.7rem;bottom:.7rem;right:.7rem;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(4,18,14,.82);padding:.32rem .6rem;border-radius:6px;color:var(--lima)}
+.thumbs{display:flex;gap:.4rem;padding:.6rem .7rem;background:var(--card-2);border-bottom:1px solid var(--line);overflow-x:auto}
+.thumbs button{flex:0 0 54px;height:40px;border-radius:8px;border:1px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:#0A211A;opacity:.6;transition:.18s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current="true"]{opacity:1;border-color:var(--laranja)}
+.ficha-body{padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.sci{font-family:'IBM Plex Mono',monospace;font-size:.79rem;color:var(--laranja);font-style:italic}
+.meta{display:flex;gap:.4rem;flex-wrap:wrap}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:.25rem .5rem;color:var(--dim)}
+.ficha details{margin-top:auto;border-top:1px dashed var(--line);padding-top:.8rem}
+.ficha summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--lima);list-style:none}
+.ficha summary::-webkit-details-marker{display:none}
+.ficha summary::before{content:"+ ";font-family:'IBM Plex Mono',monospace}
+.ficha details[open] summary::before{content:"− "}
+.ficha dl{margin:.9rem 0 0;display:grid;gap:.7rem}
+.ficha dt{font-family:'IBM Plex Mono',monospace;font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ficha dd{margin:.2rem 0 0;font-size:.92rem;color:var(--sand)}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:2.5rem;text-align:center}
+.credito{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--dim);margin-top:1.4rem;letter-spacing:.05em}
+
+/* app */
+.app{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;border:1px solid var(--line-2);border-radius:24px;padding:clamp(1.6rem,4vw,2.8rem);background:linear-gradient(150deg,rgba(255,138,31,.12),transparent 62%)}
+.applist{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.5rem;font-size:.94rem;color:var(--sand)}
+.applist li{padding-left:1.4rem;position:relative}
+.applist li::before{content:"→";position:absolute;left:0;color:var(--laranja);font-family:'IBM Plex Mono',monospace}
+.phone{border:1px solid var(--line);border-radius:26px;background:var(--ink-2);padding:1.1rem;max-width:290px;margin-inline:auto;width:100%}
+.phone .bar{height:5px;width:52px;border-radius:99px;background:var(--line);margin:0 auto .9rem}
+.rowline{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.84rem;color:var(--dim)}
+.rowline b{color:var(--sand);font-family:'IBM Plex Mono',monospace;font-weight:500}
+.rowline:last-child{border-bottom:0}
+.dose{margin-top:.9rem;border-radius:14px;background:rgba(201,242,77,.1);border:1px solid var(--line);padding:.8rem 1rem}
+.dose span{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.dose b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.7rem;color:var(--lima);line-height:1.1}
+
+/* embeds */
+.frame{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-2)}
+.frame iframe{width:100%;height:min(70vh,560px);border:0;display:block}
+.frame-note{padding:.9rem 1.1rem;font-size:.84rem;color:var(--dim);border-top:1px solid var(--line)}
+.frame-note a{color:var(--lima)}
+
+/* contato */
+.contato{border:1px solid var(--line);border-radius:24px;padding:clamp(2rem,5vw,3.2rem);text-align:center;background:radial-gradient(80% 120% at 50% 0%,rgba(255,138,31,.14),transparent 70%)}
+.contato .cta-row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:2rem 0;font-size:.83rem;color:var(--dim)}
+.foot-in{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--lima);outline-offset:3px;border-radius:4px}
+
+@media (max-width:900px){
+  .hero-grid,.sobre,.app{grid-template-columns:1fr;gap:2rem}
+  .scanner{max-width:300px;order:-1}
+  .avatar{max-width:230px}
+  .burger{display:block}
+  .links{display:none;margin-left:0;width:100%;flex-direction:column;gap:0;padding-top:.6rem}
+  .links.open{display:flex}
+  .links a{padding:.7rem .4rem;border-bottom:1px solid var(--line);border-radius:0}
+  .nav-in{flex-wrap:wrap}
+  .key-label{min-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-    <header>
-        <h1>Citricultura - Pragas e Doenças</h1>
-    </header>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#doencas">Doenças</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#blog">Blog</a>
-        <a href="#clima">Clima</a>
-        <a href="#contato">Contato</a>
-    </nav>
-    <section id="home">
-        <h2>Bem-vindo ao meu site sobre Citricultura</h2>
-        <p>Este site é dedicado a compartilhar informações sobre as principais doenças que afetam a citricultura e os métodos de controle eficazes.</p>
-    </section>
-    <section id="sobre">
-        <h2>Sobre Mim</h2>
-        <img src="https://media.licdn.com/dms/image/D4D22AQFizzHYItk6vA/feedshare-shrink_800/0/1717692785516?e=2147483647&v=beta&t=zxLMVz8LYIjUK4VVH3EmGQTusWHQvpOGfMk8m8uvBFs" alt="Minha Foto" class="imagem-iframe">
-        <p>Sou Engenheiro Agrônomo, com Pós-Graduação em Fitopatologia. Possuo uma iniciação científica pela EMBRAPA, atualmente estou realizando uma especialização em fitossanidade dos Citros na Fundecitrus, sou Técnico Agrícola e sou habilitado para emissão de CFO/CFOc.</p>
-    </section>
-    <section id="doencas">
-        <h2>Principais Doenças da Citricultura</h2>
-        <div class="doenca">
-            <h3>1. Greening (HLB)</h3>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4gr_ex4HK2QtQDT6ONbDbPYMq_uULKDRIZezwej3Y7OvTk0i-Wjckccg&s=10" alt="Sintomas de Greening (HLB)">
-            <p><strong>Sintomas:</strong> Amarelecimento das folhas, frutos deformados e pequenos.</p>
-            <p><strong>Causas:</strong> Bactéria Candidatus Liberibacter, transmitida pelo psilídeo Diaphorina citri.</p>
-            <p><strong>Métodos de Controle:</strong> Monitoramento e controle do psilídeo, remoção de plantas infectadas.</p>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#topo"><span></span>Fitossanidade dos Citros</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#sobre">Sobre</a>
+      <a href="#doencas">Fichas</a>
+      <a href="#app">CitrosPulv</a>
+      <a href="#psilideo">Avalia Psilídeo</a>
+      <a href="#clima">Clima</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Campo · Diagnóstico · Manejo</p>
+        <h1>Diagnosticar antes de <em>pulverizar</em>.</h1>
+        <p class="lead">Fichas fitossanitárias das cinco doenças que mais tiram produtividade do pomar: sintoma, agente causal, órgão atacado e o que funciona no controle. Com fotos de campo e uma chave para filtrar pelo que você está vendo na planta.</p>
+        <div class="cta-row">
+          <a class="btn btn-1" href="#doencas">Abrir as fichas</a>
+          <a class="btn btn-2" href="#app">Conhecer o CitrosPulv</a>
         </div>
-        <div class="doenca">
-            <h3>2. Cancro Cítrico</h3>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCO4KPNHnjRsjlIUGdHcG964e8P4aFIdJqrQ&s" alt="Sintomas de Cancro Cítrico">
-            <p><strong>Sintomas:</strong> Lesões necróticas em folhas, ramos e frutos.</p>
-            <p><strong>Causas:</strong> Bactéria Xanthomonas citri subsp. citri.</p>
-            <p><strong>Métodos de Controle:</strong> Remoção de ramos doentes, tratamento com cobre.</p>
+      </div>
+
+      <div class="scanner" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A1F"/><stop offset="1" stop-color="#C9F24D"/></linearGradient>
+            <radialGradient id="g2"><stop offset="0" stop-color="#FF8A1F" stop-opacity=".28"/><stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="88" fill="url(#g2)"/>
+          <g class="ring" stroke="#C9F24D" stroke-opacity=".28" fill="none"><circle cx="100" cy="100" r="86" stroke-dasharray="3 9"/></g>
+          <g class="ring ring-2" stroke="#FF8A1F" stroke-opacity=".3" fill="none"><circle cx="100" cy="100" r="74" stroke-dasharray="26 14"/></g>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="url(#g1)" stroke-width="1.6"/>
+          <circle cx="100" cy="100" r="52" fill="none" stroke="#C9F24D" stroke-opacity=".35" stroke-width=".8"/>
+          <g stroke="#E8EFE6" stroke-opacity=".45" stroke-width=".9" fill="none">
+            <path d="M100 100 L100 50 M100 100 L135 65 M100 100 L150 100 M100 100 L135 135 M100 100 L100 150 M100 100 L65 135 M100 100 L50 100 M100 100 L65 65"/>
+          </g>
+          <circle cx="100" cy="100" r="7" fill="#FF8A1F" fill-opacity=".8"/>
+          <g class="sweep"><line x1="100" y1="100" x2="100" y2="14" stroke="#C9F24D" stroke-width="1.4" stroke-opacity=".8"/><circle cx="100" cy="14" r="3" fill="#C9F24D"/></g>
+          <circle class="pulse" cx="128" cy="78" r="3.2" fill="#FF5C46"/>
+          <circle class="pulse" cx="72" cy="122" r="2.6" fill="#FF5C46" style="animation-delay:.9s"/>
+          <circle class="pulse" cx="118" cy="132" r="2.2" fill="#FF5C46" style="animation-delay:1.7s"/>
+          <text class="tag" x="100" y="182" text-anchor="middle">CHAVE DE DIAGNÓSTICO · 5 ALVOS</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="strip rv">
+      <div><b>5</b><span>Fichas de doenças</span></div>
+      <div><b>16</b><span>Fotos de sintomas</span></div>
+      <div><b>2</b><span>Bactérias · 2 fungos · 1 vírus</span></div>
+      <div><b>4</b><span>Órgãos filtráveis</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap">
+    <p class="eyebrow rv">Quem assina</p>
+    <div class="sobre">
+      <div class="avatar rv"><img id="foto" src="foto.jpg" alt="Alex Dalpim Pereira" loading="lazy"></div>
+      <div class="rv">
+        <h2>Alex Dalpim Pereira</h2>
+        <p class="lead" style="margin-top:.8rem">Engenheiro Agrônomo na Sucocítrico Cutrale, atuando na fitossanidade dos citros em escala comercial: programas de leprose, pinta preta, cancro cítrico e greening, calibração de pulverização e fertilidade do solo em pomares da Regional Norte.</p>
+        <ul class="creds">
+          <li><b>Formação</b><span>Engenharia Agronômica · Técnico Agrícola</span></li>
+          <li><b>Pós</b><span>Fitopatologia</span></li>
+          <li><b>Especialização</b><span>Fitossanidade dos Citros — Fundecitrus</span></li>
+          <li><b>Pesquisa</b><span>Iniciação científica pela Embrapa</span></li>
+          <li><b>Habilitação</b><span>Emissão de CFO / CFOC</span></li>
+          <li><b>Atuação</b><span>Sucocítrico Cutrale — Regional Norte</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="doencas">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Fichas fitossanitárias</p>
+      <h2>Filtre pelo que você está vendo no pomar</h2>
+      <p>Escolha o órgão com sintoma e o tipo de agente. Em cada ficha, as miniaturas trocam a foto do sintoma.</p>
+    </div>
+
+    <div class="key rv">
+      <div class="key-row">
+        <span class="key-label">Órgão afetado</span>
+        <button class="chip" data-filter="orgao" data-value="folha" aria-pressed="false">Folha</button>
+        <button class="chip" data-filter="orgao" data-value="fruto" aria-pressed="false">Fruto</button>
+        <button class="chip" data-filter="orgao" data-value="ramo" aria-pressed="false">Ramo</button>
+        <button class="chip" data-filter="orgao" data-value="flor" aria-pressed="false">Flor</button>
+      </div>
+      <div class="key-row">
+        <span class="key-label">Agente causal</span>
+        <button class="chip" data-filter="agente" data-value="fungo" aria-pressed="false">Fungo</button>
+        <button class="chip" data-filter="agente" data-value="bacteria" aria-pressed="false">Bactéria</button>
+        <button class="chip" data-filter="agente" data-value="virus" aria-pressed="false">Vírus</button>
+        <span class="count" id="count">5 fichas</span>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- GREENING -->
+      <article class="ficha" data-orgao="folha ramo fruto" data-agente="bacteria">
+        <figure class="media" style="margin:0">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6B3F"/><stop offset="1" stop-color="#1B4429"/></linearGradient></defs><path d="M160 20c58 0 92 44 92 80s-34 80-92 80-92-44-92-80 34-80 92-80z" fill="url(#a1)"/><g fill="#E9D24B" fill-opacity=".8"><path d="M128 62c18-6 26 8 20 20-7 13-28 12-32 2-4-9 2-18 12-22z"/><path d="M196 104c16 2 22 16 12 26-11 11-32 4-32-8 0-11 9-19 20-18z"/></g></svg>
+          <img class="shot" src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/planta-doente-greening.webp" alt="Planta de citros com sintomas de greening" loading="lazy">
+          <figcaption>Planta doente · ramos amarelados</figcaption>
+        </figure>
+        <div class="thumbs">
+          <button aria-current="true" data-cap="Planta doente · ramos amarelados" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/planta-doente-greening.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/planta-doente-greening.webp" alt="Planta doente"></button>
+          <button data-cap="Diferenciação de sintomas em folha" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/dif-sintomas.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/dif-sintomas.webp" alt="Diferenciação de sintomas"></button>
+          <button data-cap="Ciclo do psilídeo Diaphorina citri" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/ciclo-psilideo-legenda.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/ciclo-psilideo-legenda.webp" alt="Ciclo do psilídeo"></button>
+          <button data-cap="Armadilha adesiva amarela" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/armadilha-adesiva-amarela.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/armadilha-adesiva-amarela.webp" alt="Armadilha adesiva amarela"></button>
         </div>
-        <div class="doenca">
-            <h3>3. Podridão Floral</h3>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJgnMpPLSapr2D5XjY3Je-m2XxddAealYdMA&usqp=CAU" alt="Sintomas de Podridão Floral">
-            <p><strong>Sintomas:</strong> Murchamento e queda das flores, frutos com podridão.</p>
-            <p><strong>Causas:</strong> Fungos Colletotrichum spp.</p>
-            <p><strong>Métodos de Controle:</strong> Tratamento com fungicidas, manejo adequado de irrigação.</p>
+        <div class="ficha-body">
+          <h3>Greening (HLB)</h3>
+          <p class="sci">Candidatus Liberibacter asiaticus / americanus</p>
+          <div class="meta"><span class="badge">Bactéria</span><span class="badge">Vetor: psilídeo</span><span class="badge">Sem cura</span></div>
+          <p>Mosqueado assimétrico nas folhas maduras, ramos amarelados isolados na copa e frutos pequenos, tortos, com sementes abortadas e queda precoce.</p>
+          <details>
+            <summary>Detalhar manejo</summary>
+            <dl>
+              <dt>Vetor</dt><dd><i>Diaphorina citri</i> — monitoramento por armadilha adesiva amarela na borda do talhão e inspeção de brotação.</dd>
+              <dt>Controle</dt><dd>Mudas sadias de viveiro telado, controle regional do psilídeo com rotação de no mínimo três modos de ação e erradicação imediata da planta doente, cortada rente ao solo.</dd>
+              <dt>Atenção</dt><dd>Quando o sintoma aparece na ponta do ramo, a bactéria já está na raiz — podar ou fazer termoterapia não cura e ainda atrai o vetor.</dd>
+            </dl>
+          </details>
         </div>
-        <div class="doenca">
-            <h3>4. Pinta Preta</h3>
-            <img src="https://www.fundecitrus.com.br/img/noticias/081ZFUNDECITRUSZPintaZPretaZ05082016ZBrunaZSantos_PhotoH.jpg" alt="Sintomas de Mancha Preta">
-            <p><strong>Sintomas:</strong> Pequenas manchas pretas nas folhas e frutos.</p>
-            <p><strong>Causas:</strong> Fungos Guignardia citricarpa.</p>
-            <p><strong>Métodos de Controle:</strong> Pulverização com fungicidas, eliminação de frutos, ramos secos e folhas infectadas.</p>
+      </article>
+
+      <!-- CANCRO -->
+      <article class="ficha" data-orgao="folha ramo fruto" data-agente="bacteria">
+        <figure class="media" style="margin:0">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true"><defs><radialGradient id="a2" cx="35%" cy="30%"><stop offset="0" stop-color="#E8A33C"/><stop offset="1" stop-color="#B96A12"/></radialGradient></defs><circle cx="160" cy="100" r="76" fill="url(#a2)"/><circle cx="192" cy="112" r="20" fill="#E9D24B" fill-opacity=".55"/><circle cx="192" cy="112" r="11" fill="#5B3A15"/></svg>
+          <img class="shot" src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-sintoma.webp" alt="Folha com lesões de cancro cítrico" loading="lazy">
+          <figcaption>Lesão em folha · halo amarelo</figcaption>
+        </figure>
+        <div class="thumbs">
+          <button aria-current="true" data-cap="Lesão em folha · halo amarelo" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-sintoma.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-sintoma.webp" alt="Lesão em folha"></button>
+          <button data-cap="Lesão em fruto · anéis e rachaduras" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-fruto.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-fruto.webp" alt="Lesão em fruto"></button>
+          <button data-cap="Lesão em ramo · sobrevivência do inóculo" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-ramo.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-ramo.webp" alt="Lesão em ramo"></button>
         </div>
-        <div class="doenca">
-            <h3>5. Leprose</h3>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfkBwABNuiASrpt3WSDVHiBGuxBYtwQ9exYQ&usqp=CAU" alt="Sintomas de Leprose">
-            <p><strong>Sintomas:</strong> Lesões cloróticas nas folhas e frutos.</p>
-            <p><strong>Causas:</strong> Vírus Citrus leprosis virus, transmitido pelo ácaro Brevipalpus phoenicis.</p>
-            <p><strong>Métodos de Controle:</strong> Controle do ácaro vetor, eliminação de plantas infectadas.</p>
+        <div class="ficha-body">
+          <h3>Cancro Cítrico</h3>
+          <p class="sci">Xanthomonas citri subsp. citri</p>
+          <div class="meta"><span class="badge">Bactéria</span><span class="badge">Chuva + vento</span><span class="badge">SMR</span></div>
+          <p>Lesões salientes e corticosas, com halo amarelo, em folhas, ramos e frutos. Causa desfolha e queda prematura, e restringe a comercialização para áreas livres.</p>
+          <details>
+            <summary>Detalhar manejo</summary>
+            <dl>
+              <dt>Disseminação</dt><dd>Água de chuva com vento; ferimentos do minador-dos-citros ampliam a infecção. Não é transmitida por insetos.</dd>
+              <dt>Cobre</dt><dd>40 mg de cobre metálico/m³ de copa a cada 21 dias, ou 30 mg/m³ a cada 14 dias, respeitando o teto por hectare.</dd>
+              <dt>Janela crítica</dt><dd>Os frutos são suscetíveis nos quatro primeiros meses após a queda de pétalas, até cerca de 5 cm de diâmetro.</dd>
+              <dt>Complementares</dt><dd>Quebra-vento permeável, controle do minador, desinfestação de máquinas e mudas certificadas.</dd>
+            </dl>
+          </details>
         </div>
-    </section>
-    <section id="projetos">
-        <h2>Projetos</h2>
-        <p>Aqui estão alguns dos projetos e pesquisas que desenvolvi na área de citricultura.</p>
-        <p>Em desenvolvimento!!</p>
-    </section>
-    <section id="blog">
-        <h2>Avalia Psilídeo - Fundecitrus</h2>
-        <div class="imagem-iframe">
-            <div class="iframe-container">
-                <iframe src="https://app.powerbi.com/view?r=eyJrIjoiNDE1NmFhYzQtZDBmZi00MjQwLWI4ZGEtOTViNTlkZmYzZDIxIiwidCI6ImUzODU0MTM3LWVmMDMtNDU5Ni05M2QwLWIxM2MyMTk4MTU1ZSJ9" frameborder="0"></iframe>
-            </div>
+      </article>
+
+      <!-- PODRIDÃO FLORAL -->
+      <article class="ficha" data-orgao="flor fruto" data-agente="fungo">
+        <figure class="media" style="margin:0">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true"><g transform="translate(160,100)"><g fill="#F3EFE2"><ellipse cx="0" cy="-46" rx="20" ry="42"/><ellipse cx="0" cy="-46" rx="20" ry="42" transform="rotate(72)"/><ellipse cx="0" cy="-46" rx="20" ry="42" transform="rotate(144)"/><ellipse cx="0" cy="-46" rx="20" ry="42" transform="rotate(216)"/><ellipse cx="0" cy="-46" rx="20" ry="42" transform="rotate(288)"/></g><circle cx="0" cy="0" r="15" fill="#E8B93C"/></g></svg>
+          <img class="shot" src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-podridao.webp" alt="Flores com lesões de podridão floral" loading="lazy">
+          <figcaption>Lesões alaranjadas nas pétalas</figcaption>
+        </figure>
+        <div class="thumbs">
+          <button aria-current="true" data-cap="Lesões alaranjadas nas pétalas" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-podridao.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-podridao.webp" alt="Lesão na pétala"></button>
+          <button data-cap="Lesão negra no estigma e estilete" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-lesao-estigma.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/sintoma-lesao-estigma.webp" alt="Lesão no estigma"></button>
         </div>
-        <p>Aqui você encontrará o Avalia Psilídeo, aplicativo desenvolvido pela Fundecitrus, contendo os principais inseticidas com eficácia acima de 80% no controle do psilídeo.</p>
-    </section>
-    <section id="clima">
-        <h2>Clima, Temperatura e Precipitação</h2>
-        <div class="imagem-iframe">
-            <div class="iframe-container">
-                <iframe src="https://www.climatempo.com.br" frameborder="0"></iframe>
-            </div>
+        <div class="ficha-body">
+          <h3>Podridão Floral (Estrelinha)</h3>
+          <p class="sci">Colletotrichum abscissum e outras espécies</p>
+          <div class="meta"><span class="badge">Fungo</span><span class="badge">Florada</span><span class="badge">Molhamento</span></div>
+          <p>Lesões alaranjadas nas pétalas e negras no estigma. O frutinho cai e o cálice fica preso no ramo — a “estrelinha” que dá nome à doença.</p>
+          <details>
+            <summary>Detalhar manejo</summary>
+            <dl>
+              <dt>Condição favorável</dt><dd>Molhamento acima de 48 horas, duas ou mais vezes durante a florada, faz a infecção crescer exponencialmente. Orvalho sozinho não sustenta epidemia.</dd>
+              <dt>Fase crítica</dt><dd>Botão expandido e flor aberta, seguidas de botão branco pequeno.</dd>
+              <dt>Controle</dt><dd>Misturas formuladas de triazol + estrobilurina, 20 a 50 mL de calda/m³ de copa, com no máximo três aplicações por safra do mesmo grupo químico.</dd>
+              <dt>Prevenção</dt><dd>Irrigação e adubação para antecipar e uniformizar a florada, fugindo do período chuvoso.</dd>
+            </dl>
+          </details>
         </div>
-        <p>Utilize o radar do Clima Tempo para acompanhar as condições climáticas, temperatura e precipitação de chuva na sua região.</p>
-    </section>
-    <section id="contato">
-        <h2>Contato</h2>
-        <div class="social-icons">
-            <a href="https://wa.me/17992621412" target="_blank" rel="noopener noreferrer"><img src="https://i.pinimg.com/originals/6e/2c/f9/6e2cf920c73d260231a7cb8a16933486.png" alt="WhatsApp"></a>
-            <a href="https://www.linkedin.com/in/alexaparecidopereira/" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/61/61109.png" alt="LinkedIn"></a>
+      </article>
+
+      <!-- PINTA PRETA -->
+      <article class="ficha" data-orgao="fruto folha ramo" data-agente="fungo">
+        <figure class="media" style="margin:0">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true"><defs><radialGradient id="a4" cx="35%" cy="28%"><stop offset="0" stop-color="#F0B335"/><stop offset="1" stop-color="#C87E15"/></radialGradient></defs><circle cx="160" cy="100" r="76" fill="url(#a4)"/><circle cx="188" cy="92" r="16" fill="#1A1207"/><circle cx="188" cy="92" r="7.5" fill="#B99A55"/></svg>
+          <img class="shot" src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-preta-dura.webp" alt="Fruto com mancha dura de pinta preta" loading="lazy">
+          <figcaption>Mancha preta ou dura</figcaption>
+        </figure>
+        <div class="thumbs">
+          <button aria-current="true" data-cap="Mancha preta ou dura" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-preta-dura.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-preta-dura.webp" alt="Mancha dura"></button>
+          <button data-cap="Mancha virulenta" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-virulenta.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-virulenta.webp" alt="Mancha virulenta"></button>
+          <button data-cap="Mancha sardenta" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-sardenta.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-sardenta.webp" alt="Mancha sardenta"></button>
+          <button data-cap="Mancha rendilhada" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-rendilhada.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-rendilhada.webp" alt="Mancha rendilhada"></button>
+          <button data-cap="Falsa melanose" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/Falsa-melanose.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/Falsa-melanose.webp" alt="Falsa melanose"></button>
+          <button data-cap="Mancha trincada" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-trincada.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/mancha-trincada.webp" alt="Mancha trincada"></button>
         </div>
-    </section>
-    <footer>
-        &copy; 2024 Citricultura - Pragas e Doenças. Todos os direitos reservados.
-    </footer>
+        <div class="ficha-body">
+          <h3>Pinta Preta (MPC)</h3>
+          <p class="sci">Phyllosticta citricarpa</p>
+          <div class="meta"><span class="badge">Fungo</span><span class="badge">Quarentenária</span><span class="badge">Cadência</span></div>
+          <p>Seis tipos de sintoma no fruto — mancha dura, virulenta, sardenta, rendilhada, falsa melanose e trincada. Causa queda prematura e trava a exportação.</p>
+          <details>
+            <summary>Detalhar manejo</summary>
+            <dl>
+              <dt>Inóculo</dt><dd>Ascósporos das folhas em decomposição no chão do pomar; conídios de ramos secos e frutos com lesão.</dd>
+              <dt>Cadência</dt><dd>Cobre a cada 21–28 dias e estrobilurina a cada 35–42 dias, iniciando após a queda de pétalas e indo até o fim das chuvas.</dd>
+              <dt>Resistência</dt><dd>No máximo três aplicações por safra do mesmo grupo químico.</dd>
+              <dt>Cultural</dt><dd>Roçadeira ecológica cobrindo a serrapilheira, poda de ramos secos, irrigação por gotejo e antecipação da colheita em talhões críticos.</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <!-- LEPROSE -->
+      <article class="ficha" data-orgao="folha ramo fruto" data-agente="virus">
+        <figure class="media" style="margin:0">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="a5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7043"/><stop offset="1" stop-color="#1C4A2C"/></linearGradient></defs><path d="M160 18c60 0 94 46 94 82s-34 82-94 82-94-46-94-82 34-82 94-82z" fill="url(#a5)"/><circle cx="126" cy="76" r="18" fill="#E4D89A" fill-opacity=".8"/><circle cx="126" cy="76" r="8" fill="#6B3B14"/></svg>
+          <img class="shot" src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/leprose-sintoma-folha.webp" alt="Folha com lesões cloróticas de leprose" loading="lazy">
+          <figcaption>Lesão em folha · anéis concêntricos</figcaption>
+        </figure>
+        <div class="thumbs">
+          <button aria-current="true" data-cap="Lesão em folha · anéis concêntricos" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/leprose-sintoma-folha.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/leprose-sintoma-folha.webp" alt="Lesão em folha"></button>
+          <button data-cap="Lesão em ramo · corticosa e saliente" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/leprose-sintoma-ramo.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/leprose-sintoma-ramo.webp" alt="Lesão em ramo"></button>
+          <button data-cap="Lesão em fruto verde · deprimida" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/leprose-sintoma-fruto-verde.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/04/leprose-sintoma-fruto-verde.webp" alt="Lesão em fruto verde"></button>
+          <button data-cap="Lesões necróticas em fruto" data-src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/leprosa-sintomas.webp"><img src="https://www.fundecitrus.com.br/wp-content/uploads/2025/03/leprosa-sintomas.webp" alt="Lesões necróticas"></button>
+        </div>
+        <div class="ficha-body">
+          <h3>Leprose dos Citros</h3>
+          <p class="sci">Citrus leprosis virus C · vetor Brevipalpus yothersi</p>
+          <div class="meta"><span class="badge">Vírus</span><span class="badge">Vetor: ácaro</span><span class="badge">Não sistêmica</span></div>
+          <p>Manchas cloróticas com centro necrótico em folhas e frutos e lesões corticosas em ramos. Como não é sistêmica, o vírus só avança onde o ácaro se alimenta.</p>
+          <details>
+            <summary>Detalhar manejo</summary>
+            <dl>
+              <dt>Monitoramento</dt><dd>Quinzenal, em 2% das plantas do talhão: 2 a 5 frutos internos e 2 a 5 ramos jovens externos por planta, com lupa de bolso.</dd>
+              <dt>Nível de ação</dt><dd>De 1% a 5% de frutos ou ramos com o ácaro; use ≤3% em região favorável ou com plantas já sintomáticas.</dd>
+              <dt>Pulverização</dt><dd>Gotas de 150 a 200 micra, 100 a 200 mL de calda/m³ de copa, cobertura ≥50% no interior da copa. Evite misturar o acaricida no tanque.</dd>
+              <dt>Ponto-chave</dt><dd>Controlar o vetor resolve a doença — erradicar a planta raramente é necessário.</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <p style="margin:0">Nenhuma ficha combina com esse par de filtros. Remova um deles para ampliar a busca.</p>
+    </div>
+
+    <p class="credito">Fotos de sintomas: acervo Fundecitrus — Fundo de Defesa da Citricultura.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  <div class="wrap">
+    <div class="app rv">
+      <div>
+        <p class="eyebrow">Ferramenta de campo</p>
+        <h2>CitrosPulv</h2>
+        <p class="lead" style="margin-top:.7rem">Aplicativo de calibração de pulverizadores e de herbicida que desenvolvi para usar na cabine, sem depender de sinal. Tira a conta do papel e padroniza a regulagem entre operadores.</p>
+        <ul class="applist">
+          <li>Volume de calda por m³ de copa e por hectare</li>
+          <li>Tabelas de combinação de bicos e pressão</li>
+          <li>Aba separada para herbicida, com relatório operacional</li>
+          <li>Funciona offline, instalável na tela inicial do celular</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-1" id="linkApp" href="COLE_AQUI_O_LINK_DO_APP" target="_blank" rel="noopener">Abrir o CitrosPulv</a>
+          <a class="btn btn-2" href="https://wa.me/5517992621412" target="_blank" rel="noopener">Pedir acesso</a>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="bar"></div>
+        <div class="rowline"><span>Volume de copa</span><b>3,8 m³</b></div>
+        <div class="rowline"><span>Espaçamento</span><b>6,5 × 2,2 m</b></div>
+        <div class="rowline"><span>Velocidade</span><b>4,5 km/h</b></div>
+        <div class="rowline"><span>Cobertura interna</span><b>≥ 30%</b></div>
+        <div class="dose"><span>Volume de calda</span><b>75 mL/m³</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="psilideo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Painel Fundecitrus</p>
+      <h2>Avalia Psilídeo</h2>
+      <p>Inseticidas com eficácia comprovada acima de 80% no controle de <i>Diaphorina citri</i>, com o modo de ação para montar a rotação.</p>
+    </div>
+    <div class="frame rv">
+      <iframe title="Painel Avalia Psilídeo — Fundecitrus" src="https://app.powerbi.com/view?r=eyJrIjoiNDE1NmFhYzQtZDBmZi00MjQwLWI4ZGEtOTViNTlkZmYzZDIxIiwidCI6ImUzODU0MTM3LWVmMDMtNDU5Ni05M2QwLWIxM2MyMTk4MTU1ZSJ9" loading="lazy" allowfullscreen></iframe>
+      <p class="frame-note">Painel publicado pelo Fundecitrus. Se não carregar aqui, <a href="https://app.powerbi.com/view?r=eyJrIjoiNDE1NmFhYzQtZDBmZi00MjQwLWI4ZGEtOTViNTlkZmYzZDIxIiwidCI6ImUzODU0MTM3LWVmMDMtNDU5Ni05M2QwLWIxM2MyMTk4MTU1ZSJ9" target="_blank" rel="noopener">abra em nova aba</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="clima">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Janela de aplicação</p>
+      <h2>Chuva, vento e temperatura</h2>
+      <p>Radar ao vivo para decidir se a calda vai ficar na folha. Arraste o mapa para a sua região e troque a camada no menu lateral.</p>
+    </div>
+    <div class="frame rv">
+      <iframe title="Radar meteorológico" src="https://embed.windy.com/embed2.html?lat=-21.2&lon=-48.6&zoom=7&level=surface&overlay=rain&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1" loading="lazy"></iframe>
+      <p class="frame-note">Radar Windy, centrado no cinturão citrícola. Para previsão por município, consulte também o <a href="https://www.climatempo.com.br" target="_blank" rel="noopener">Climatempo</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="contato rv">
+      <p class="eyebrow" style="justify-content:center">Contato</p>
+      <h2>Dúvida sobre um sintoma no seu pomar?</h2>
+      <p class="lead" style="max-width:48ch;margin-inline:auto">Mande a foto da folha ou do fruto e o histórico de aplicação. Respondo com a leitura do caso e a sugestão de manejo.</p>
+      <div class="cta-row">
+        <a class="btn btn-1" href="https://wa.me/5517992621412" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-2" href="https://www.linkedin.com/in/alexaparecidopereira/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>©️ <span id="ano">2026</span> Alex Dalpim Pereira · Fitossanidade dos Citros</span>
+    <span>Conteúdo técnico de referência. Toda recomendação de produto exige receituário agronômico.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+const burger = document.getElementById('burger'), links = document.getElementById('links');
+burger.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { links.classList.remove('open'); burger.setAttribute('aria-expanded', false); }
+});
+
+/* foto pessoal: sem arquivo, mostra as iniciais */
+const foto = document.getElementById('foto');
+foto.addEventListener('error', () => {
+  foto.outerHTML = '<div style="width:100%;height:100%;display:grid;place-items:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:4.5rem;font-weight:800;color:#FF8A1F">AD</div>';
+});
+
+/* foto que falhar some e deixa a ilustração de fundo */
+document.querySelectorAll('.media .shot').forEach(img => {
+  img.addEventListener('error', () => img.style.opacity = 0);
+});
+
+/* miniaturas trocam a foto principal */
+document.querySelectorAll('.ficha').forEach(ficha => {
+  const shot = ficha.querySelector('.shot');
+  const cap = ficha.querySelector('figcaption');
+  ficha.querySelectorAll('.thumbs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      shot.style.opacity = 1;
+      shot.src = btn.dataset.src;
+      cap.textContent = btn.dataset.cap;
+      ficha.querySelectorAll('.thumbs button').forEach(b => b.removeAttribute('aria-current'));
+      btn.setAttribute('aria-current', 'true');
+    });
+  });
+});
+
+/* chave de diagnóstico */
+const state = { orgao: null, agente: null };
+const fichas = [...document.querySelectorAll('.ficha')];
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const { filter, value } = chip.dataset;
+    const same = state[filter] === value;
+    state[filter] = same ? null : value;
+    document.querySelectorAll('.chip[data-filter="' + filter + '"]')
+      .forEach(c => c.setAttribute('aria-pressed', !same && c.dataset.value === value));
+    apply();
+  });
+});
+
+function apply() {
+  let n = 0;
+  fichas.forEach(f => {
+    const okOrgao = !state.orgao || f.dataset.orgao.includes(state.orgao);
+    const okAgente = !state.agente || f.dataset.agente === state.agente;
+    const show = okOrgao && okAgente;
+    f.hidden = !show;
+    if (show) n++;
+  });
+  count.textContent = n === 1 ? '1 ficha' : n + ' fichas';
+  empty.hidden = n > 0;
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+}, { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
-
