@@ -51,10 +51,49 @@ body.theme-royal{--bg1:#8866b3;--bg2:#301b52;--frame:#4e2c79;--border:#d1a7ff;--
 @keyframes lightningCell{0%{filter:brightness(1)}20%{filter:brightness(4) hue-rotate(150deg);box-shadow:0 0 18px #9ff}100%{filter:brightness(2);opacity:0;transform:scale(.2)}}
 .score.score-hit{animation:scoreHit .35s ease}
 @keyframes scoreHit{50%{transform:scale(1.2);filter:brightness(1.8)}}
+
+/* HUD compacto: aproveitar melhor a altura do celular */
+.app{padding:7px 12px max(18px,env(safe-area-inset-bottom));gap:7px}
+.top{font-size:clamp(10px,2.8vw,13px);gap:4px;line-height:1.1;white-space:nowrap}
+.top span{background:#00000018;border-radius:8px;padding:4px 6px;min-width:0}
+.wallet-card{padding:5px 10px;gap:3px;border-radius:13px}
+.wallet-card>div:first-child{font-size:clamp(12px,3.2vw,16px);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wallet-card small{font-size:10px;line-height:1.1}
+.coin-track{height:4px}
+.brand{width:100%;margin-top:-3px;line-height:1}
+.brand> :first-child{font-size:17px}
+.score{font-size:clamp(46px,11vw,58px);line-height:.9;margin:1px 0 3px}
+.meta{font-size:11px;min-height:13px;line-height:1.1}
+.socialBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.socialBar .multiBar,.socialBar .accountBar{width:100%;min-width:0}
+.socialBar button{width:100%;padding:9px 8px;font-size:12px;border-radius:13px;white-space:nowrap}
+.matchHud{padding:7px 9px;border-radius:12px;display:none}
+.matchHud.show{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:3px}
+.matchTime{font-size:20px;grid-row:span 2}
+.matchScores{justify-content:space-around;gap:8px;font-size:12px}
+#matchStatus{font-size:10px;line-height:1.15}
+.matchActions{gap:6px}
+.matchActions button{padding:7px;font-size:11px}
+.hint{font-size:12px;min-height:15px;line-height:1.15;margin:0}
+.board{max-width:min(100%,470px);padding:6px;gap:3px;border-width:3px;border-radius:12px}
+.pieces{max-width:min(100%,470px);gap:6px}
+.slot{height:clamp(72px,16vw,88px);border-radius:12px}
+.piece{grid-template-columns:repeat(3,clamp(21px,6vw,28px));grid-template-rows:repeat(3,clamp(21px,6vw,28px));gap:3px}
+.powers{gap:5px}
+.power{font-size:11px;padding:7px 3px;border-radius:10px;line-height:1.15}
+.power small{font-size:9px;line-height:1.1;margin-top:3px}
+.actions{gap:6px}
+.actions button{padding:9px 7px;font-size:11px}
+.multiPanel{width:min(100%,390px);padding:18px 15px}
+.multiPanel h2{font-size:21px}
+.multiPanel>p{font-size:13px;line-height:1.35;margin:6px 0}
+.multiPanel details{font-size:12px}
+@media(max-height:780px){.app{gap:5px;padding-top:5px}.wallet-card{padding:4px 9px}.score{font-size:46px}.slot{height:68px}.board{max-width:min(100%,calc(100vw - 34px))}.pieces{gap:4px}.power{padding:5px 2px}}
+@media(min-width:600px){.app{padding-top:12px;gap:9px}.board,.pieces{max-width:470px}.score{font-size:60px}}
 </style></head><body><main class="app">
 <div class="top"><span>♛ <b id="bestTop">0</b></span><span>NV <b id="level">1</b> · VIDA <b id="lives">1</b> ♥</span><span>RECORDE <b id="best">0</b></span></div>
 <div class="wallet wallet-card"><div>🪙 <b id="coinBalance">0</b> Wood Coins</div><small id="coinProgressLabel">0/100 pontos para ganhar a próxima moeda</small><div class="coin-track"><i id="coinProgressBar"></i></div></div><div class="brand">🌸<div class="score" id="score">0</div><div class="meta" id="combo">COMBO x1</div><div class="meta" id="boost"></div><div class="meta" id="xp">NÍVEL 1</div></div>
-<div class="multiBar"><button id="openMulti">⚔️ Multiplayer</button></div><div class="accountBar"><button id="openAccount">👤 Conta / Entrar</button></div><div class="matchHud" id="matchHud"><div class="matchTime" id="matchTime">03:00</div><div class="matchScores"><span>Você: <b id="myMatchScore">0</b></span><span>Adversário: <b id="opMatchScore">0</b></span></div><small id="matchStatus">Aguardando adversário...</small></div><div class="matchActions" id="matchActions"><button id="shieldButton">🛡️ Escudo <b id="shieldCount">0</b></button><button id="tauntButton">😈 Provocar</button></div><div class="hint" id="hint">Arraste uma peça até o tabuleiro.</div><div class="board" id="board"></div><div class="pieces" id="pieces"></div>
+<div class="socialBar"><div class="multiBar"><button id="openMulti">⚔️ Multiplayer</button></div><div class="accountBar"><button id="openAccount">👤 Conta / Entrar</button></div></div><div class="matchHud" id="matchHud"><div class="matchTime" id="matchTime">03:00</div><div class="matchScores"><span>Você: <b id="myMatchScore">0</b></span><span>Adversário: <b id="opMatchScore">0</b></span></div><small id="matchStatus">Aguardando adversário...</small></div><div class="matchActions" id="matchActions"><button id="shieldButton">🛡️ Escudo <b id="shieldCount">0</b></button><button id="tauntButton">😈 Provocar</button></div><div class="hint" id="hint">Arraste uma peça até o tabuleiro.</div><div class="board" id="board"></div><div class="pieces" id="pieces"></div>
 <div class="powers"><button class="power" id="hammer">🔨 Martelo <small id="hammerCount">0 disponíveis</small></button><button class="power" id="shuffle">🔀 Trocar <small id="shuffleCount">0 disponíveis</small></button><button class="power" id="blast">💥 Explosão <small id="blastCount">0 disponíveis</small></button><button class="power" id="lightning">⚡ Raio <small id="lightningCount">0 disponíveis</small></button><button class="power" id="double">✨ 2x <small id="doubleCount">0 disponíveis</small></button></div>
 <div class="hint" id="msg">Complete linhas ou colunas para liberar espaço!</div><div class="actions"><button id="new">↻ Novo jogo</button><button id="extras">🪙 Loja & Missões</button><button id="soundToggle">🔇 Som</button><button id="shareScore">📤 Compartilhar</button><button id="how">?</button></div></main>
 <div class="modal" id="accountModal"><div class="panel"><h2>👤 Conta Wood Blocks</h2><div id="authLogged" hidden><div class="account-info" id="accountInfo"></div><button id="accountHistory">📜 Meu histórico</button><button id="accountLogout" class="close">Sair da conta</button></div><div id="authForms" class="auth-form"><label>E-mail<input id="authEmail" type="email" autocomplete="email" placeholder="seu@email.com"></label><label>Nome de jogador (no cadastro)<input id="authName" maxlength="18" autocomplete="nickname" placeholder="Seu apelido"></label><label>Senha<input id="authPassword" type="password" minlength="8" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></label><button id="authSubmit">Criar conta</button><button id="authSwitch" class="auth-switch">Já tenho conta — entrar</button></div><p id="authMessage" style="font-size:13px;min-height:18px"></p><button id="closeAccount" class="close">Fechar</button></div></div><div class="toast" id="toast"></div><div class="modal" id="multiplayer"><div class="panel multiPanel"><h2>⚔️ Desafio multiplayer</h2><p>Crie uma sala e envie o código ao adversário, ou entre na sala dele.</p><details style="width:100%;text-align:left;margin:6px 0"><summary style="cursor:pointer;font-weight:800">⚙️ Configurar conexão TURN (uma vez)</summary><p style="font-size:12px">Cole o endereço do Cloudflare Worker terminado em /turn-credentials. Configure o mesmo endereço nos dois celulares.</p><div class="code-row"><input id="turnEndpoint" placeholder="https://seu-worker.workers.dev/turn-credentials" autocomplete="url"><button id="saveTurnEndpoint">Salvar</button></div><small id="turnConfigStatus">Sem servidor TURN próprio configurado.</small></details><button id="createRoom">Criar sala</button><div id="roomInfo" style="display:none"><p>Compartilhe este código:</p><div class="multiCode" id="roomCode"></div><button id="copyRoom">Copiar código</button></div><hr><input id="joinCode" placeholder="Cole o código da sala" autocomplete="off"><button id="joinRoom">Entrar na sala</button><p id="multiMessage" style="font-size:13px;min-height:20px">Os dois jogam em seus próprios tabuleiros, pela internet.</p><button id="closeMulti">Fechar</button></div></div>
@@ -78,7 +117,7 @@ function applyTheme(){document.body.className=theme==='wood'?'':'theme-'+theme}
 function level(){return Math.floor(stats.totalPoints/2500)+1}
 function saveEconomy(){write('wbEconomy',economy)}
 function addCoins(n){economy.coins+=n;saveEconomy();updateWallet();if(n>0)toast('+'+n+' Wood Coins 🪙')}
-function updateWallet(){$('#coinBalance').textContent=economy.coins;let m=$('#modalCoins');if(m)m.textContent=economy.coins;let label=$('#coinProgressLabel'),bar=$('#coinProgressBar');if(label)label.textContent=economy.coinProgress+'/100 pontos para ganhar a próxima moeda';if(bar)bar.style.width=Math.min(100,economy.coinProgress)+'%'}
+function updateWallet(){let raw=economy.coins;$('#coinBalance').textContent=raw>=1000000?(raw/1000000).toFixed(2).replace(/0+$/,'').replace(/\\.$/,'')+'M':raw>=10000?(raw/1000).toFixed(1).replace(/\\.0$/,'')+'k':raw.toLocaleString('pt-BR');$('#coinBalance').title=raw.toLocaleString('pt-BR')+' Wood Coins';let m=$('#modalCoins');if(m)m.textContent=economy.coins;let label=$('#coinProgressLabel'),bar=$('#coinProgressBar');if(label)label.textContent=economy.coinProgress+'/100 pontos para ganhar a próxima moeda';if(bar)bar.style.width=Math.min(100,economy.coinProgress)+'%'}
 function addScoreCoins(points){economy.coinProgress+=points;let earned=Math.floor(economy.coinProgress/100);economy.coinProgress%=100;if(earned)addCoins(earned)}
 function ensureMissions(){if(missions.date!==today())missions={date:today(),progress:{score:0,lines:0,combo:0},claimed:[]}}
 function weekKey(){let d=new Date(),u=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));u.setUTCDate(u.getUTCDate()+4-(u.getUTCDay()||7));let y=new Date(Date.UTC(u.getUTCFullYear(),0,1));return u.getUTCFullYear()+'-'+Math.ceil((((u-y)/86400000)+1)/7)}
