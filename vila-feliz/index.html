@@ -11,7 +11,17 @@ header{position:sticky;top:0;z-index:5;background:#fff8e9ed;backdrop-filter:blur
 main{max-width:980px;margin:auto;padding:14px}.welcome{background:#fff8e7;border:3px solid #d6a95a;border-radius:18px;padding:12px 15px;box-shadow:0 4px #b77e42;margin-bottom:12px}
 h1{font-size:22px;margin:0 0 4px;color:#397c39}.welcome p{margin:0;font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:0;border-radius:12px;padding:10px 13px;font-weight:850;background:#fff3c4;color:#65451c;box-shadow:0 3px #c89d48;cursor:pointer}.btn.primary{background:#4d9b48;color:white;box-shadow:0 3px #286b39}.btn:active{transform:translateY(2px);box-shadow:none}
-.farm{position:relative;background:linear-gradient(180deg,#8bd5f5 0 38%,#a8d77a 38% 57%,#78b953 57%);border:6px solid #8a5932;border-radius:25px;padding:12px;box-shadow:inset 0 0 0 3px #e3bd7a,0 7px #654027;overflow:hidden}
+.farm{position:relative;height:clamp(470px,78vw,650px);min-height:470px;background:linear-gradient(180deg,#8bd5f5 0 23%,#a9d879 23% 45%,#70b94b 45% 100%);border:7px solid #8a5932;border-radius:24px;box-shadow:inset 0 0 0 3px #e3bd7a,0 7px #654027;overflow:hidden}
+.farm:before{content:"";position:absolute;inset:20% -10% -20%;background:radial-gradient(ellipse at 48% 48%,#91cf5a 0 40%,#65ad42 72%);border-radius:50%}
+.farm-art{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.plots{position:absolute;z-index:2;left:4%;bottom:12%;width:68%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;transform:rotate(24deg) skew(-13deg);transform-origin:center}
+.plot{min-height:clamp(52px,10vw,90px);background:linear-gradient(145deg,#b17a45,#704326);border:2px solid #e6bd7d;border-radius:7px 14px 7px 14px;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px;cursor:pointer;box-shadow:inset 0 3px #cb9258,0 4px #56351f;position:relative}
+.plot .emoji{font-size:clamp(20px,4vw,36px);line-height:1.1;filter:drop-shadow(1px 2px 1px #3b572b)}
+.plot strong{font-size:clamp(8px,1.5vw,12px)}.plot small{font-size:clamp(7px,1.2vw,10px);color:#fff4c8}
+.plot.ready{background:linear-gradient(#8dcf50,#4c9639);border-color:#f7df8b;animation:pulse 1.8s infinite}
+.plot.locked{opacity:.8;background:linear-gradient(#806a50,#544632)}
+@media(max-width:520px){.plots{left:1%;width:76%;bottom:15%;gap:3px}.plot{min-height:58px}.farm{height:520px}}
+
 .scene{position:relative;display:flex;justify-content:space-between;align-items:end;min-height:190px;padding:12px 8px 22px;isolation:isolate}
 .scene:before{content:"";position:absolute;z-index:-1;left:-20px;right:-20px;bottom:0;height:82px;background:linear-gradient(165deg,transparent 0 18%,#77b84f 19% 100%);border-radius:50% 50% 0 0}
 .scene:after{content:"☁️                         ☁️";position:absolute;top:8px;left:8px;right:8px;font-size:24px;letter-spacing:24px;white-space:nowrap;opacity:.9;z-index:-1}
@@ -36,7 +46,20 @@ footer{text-align:center;padding:18px;font-size:11px;color:#315c32}
 <section class="welcome"><h1>Bom dia, fazendeiro(a)!</h1><p>Sua vila está crescendo. Plante, espere amadurecer e colha para ganhar moedas e experiência.</p></section>
 <div class="toolbar"><button class="btn primary" onclick="showTab('farm')">🌱 Minha fazenda</button><button class="btn" onclick="showTab('shop')">🛒 Loja</button><button class="btn" onclick="showTab('profile')">👤 Minha conta</button></div>
 <section id="farmTab">
-<div class="farm"><div class="scene"><div class="house">🏡</div><div class="sign">FAZENDINHA FELIZ<br>🌻 Bem-vindo!</div><div class="barn">🏚️</div></div><div class="landscape"></div><div class="plots" id="plots"></div></div>
+<div class="farm"><svg class="farm-art" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="grass" x2="0" y2="1"><stop stop-color="#a6d96b"/><stop offset="1" stop-color="#4d9b39"/></linearGradient><linearGradient id="roof" x2="0" y2="1"><stop stop-color="#d95b37"/><stop offset="1" stop-color="#8f3024"/></linearGradient></defs>
+<path d="M0 170 Q180 115 330 170 T650 150 T900 170 V560 H0Z" fill="url(#grass)"/>
+<path d="M0 300 Q210 220 390 300 T900 270" fill="none" stroke="#c5a15b" stroke-width="32" opacity=".7"/>
+<path d="M0 310 Q210 230 390 310 T900 280" fill="none" stroke="#e3c27b" stroke-width="18" opacity=".8"/>
+<g transform="translate(610 30)"><path d="M0 85 L80 20 L165 85Z" fill="url(#roof)" stroke="#713b25" stroke-width="7"/><rect x="17" y="82" width="132" height="95" rx="8" fill="#e9bd70" stroke="#754927" stroke-width="7"/><path d="M68 177V108Q82 85 99 108V177" fill="#8b4c2b" stroke="#714326" stroke-width="5"/><rect x="31" y="101" width="27" height="28" fill="#9bd7e8" stroke="#714326" stroke-width="4"/><text x="82" y="75" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff4c5">VILA</text></g>
+<g fill="none" stroke="#754b2b" stroke-width="9" stroke-linecap="round"><path d="M540 220L560 165L580 220L600 165L620 220L640 165L660 220"/><path d="M540 190L660 190M540 210L660 210"/></g>
+<g transform="translate(700 205)"><ellipse cx="0" cy="0" rx="39" ry="23" fill="#fff"/><circle cx="35" cy="-15" r="17" fill="#fff"/><path d="M24 -28l-8 -13 18 5" fill="#fff" stroke="#777" stroke-width="4"/><path d="M-20 15v24M10 15v24M34 0v35" stroke="#555" stroke-width="7"/><path d="M-10 -15q12 -17 24 0q-10 12 -24 0" fill="#333"/></g>
+<g transform="translate(790 320)"><ellipse cx="0" cy="0" rx="27" ry="18" fill="#f1b5b7"/><circle cx="24" cy="-8" r="13" fill="#f1b5b7"/><path d="M-12 13v21M9 13v21M30 0v28" stroke="#8b5555" stroke-width="5"/><path d="M-20 -13q-8 -13 -13 -2" stroke="#f1b5b7" stroke-width="6" fill="none"/></g>
+<g transform="translate(485 270)"><ellipse cx="0" cy="0" rx="20" ry="13" fill="#fff"/><circle cx="17" cy="-8" r="11" fill="#fff"/><path d="M-8 8v18M8 8v18" stroke="#b46a32" stroke-width="4"/><path d="M18 -10l10 5 -10 4" fill="#e3a22d"/></g>
+<g fill="#398a35"><circle cx="80" cy="110" r="55"/><circle cx="120" cy="90" r="40"/><circle cx="38" cy="140" r="38"/><circle cx="850" cy="100" r="62"/></g>
+<g fill="#6dbb47"><circle cx="75" cy="95" r="38"/><circle cx="110" cy="80" r="30"/><circle cx="842" cy="88" r="45"/></g>
+<g fill="#f6d45e"><circle cx="36" cy="190" r="5"/><circle cx="120" cy="235" r="5"/><circle cx="865" cy="250" r="5"/><circle cx="480" cy="120" r="4"/><circle cx="320" cy="220" r="5"/></g>
+</svg><div class="scene"><div class="house">🏡</div><div class="sign">FAZENDINHA FELIZ<br>🌻 Bem-vindo!</div><div class="barn">🏚️</div></div><div class="landscape"></div><div class="plots" id="plots"></div></div>
 <div class="panel"><h2>📋 Tarefas de hoje</h2><div id="tasks">Plante sua primeira semente e comece a construir sua vila!</div></div>
 </section>
 <section id="shopTab" class="panel" hidden><h2>🛒 Loja de sementes</h2><div class="shop" id="shop"></div></section>
@@ -67,7 +90,7 @@ function fmt(s){return s>=60?Math.floor(s/60)+' min '+(s%60? s%60+' s':''):s+' s
 let selected=null;function openPlant(i){selected=i;showTab('shop');toast('Escolha uma semente na loja.')}function chooseCrop(id){if(selected===null){selected=game.plots.findIndex(p=>p.unlocked&&!p.crop);if(selected<0)return toast('Não há terrenos vazios!')}plant(selected,id);selected=null;showTab('farm')}
 function waitPlot(i){let p=game.plots[i];toast('Falta '+fmt(Math.max(0,Math.ceil((p.readyAt-Date.now())/1000)))+' para colher.')}
 function unlock(i){let cost=70+i*35;if(game.coins<cost)return toast('Você precisa de '+cost+' moedas.');game.coins-=cost;game.plots[i].unlocked=true;save();toast('Novo terreno liberado!')}
-function showTab(tab){for(let x of ['farm','shop','profile'])document.getElementById(x+'Tab').hidden=x!==tab+'Tab';}
+function showTab(tab){for(let x of ['farm','shop','profile'])document.getElementById(x+'Tab').hidden=x!==tab;}
 function exportSave(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(game)],{type:'application/json'}));a.href=u;a.download='vila-feliz-backup.json';a.click();URL.revokeObjectURL(u)}
 function importSave(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.plots)||typeof d.coins!=='number')throw 0;game=d;save();toast('Backup restaurado!')}catch{toast('Arquivo de backup inválido.')}};r.readAsText(f)}
 render();setInterval(()=>{if(game.plots.some(p=>p.crop&&Date.now()>=p.readyAt))render()},1000);
