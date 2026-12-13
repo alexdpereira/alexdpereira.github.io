@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#78b95b"><title>Vila Feliz</title>
+<style>
+:root{--green:#4f9b45;--deep:#286b39;--cream:#fff8df;--gold:#f5c34e;--ink:#394638}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(#b8e7fa 0 240px,#8dcc68 240px);min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#fff8e9ed;backdrop-filter:blur(8px);padding:10px 14px;border-bottom:3px solid #d6a95a;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:1000;font-size:22px;color:#397c39;text-shadow:1px 2px #d9edbd}.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#fff;border:2px solid #e4c879;border-radius:20px;padding:5px 9px;font-weight:800;font-size:13px}
+main{max-width:980px;margin:auto;padding:14px}.welcome{background:#fff8e7;border:3px solid #d6a95a;border-radius:18px;padding:12px 15px;box-shadow:0 4px #b77e42;margin-bottom:12px}
+h1{font-size:22px;margin:0 0 4px;color:#397c39}.welcome p{margin:0;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:0;border-radius:12px;padding:10px 13px;font-weight:850;background:#fff3c4;color:#65451c;box-shadow:0 3px #c89d48;cursor:pointer}.btn.primary{background:#4d9b48;color:white;box-shadow:0 3px #286b39}.btn:active{transform:translateY(2px);box-shadow:none}
+.farm{position:relative;background:linear-gradient(160deg,#a9d77c,#79b957);border:5px solid #95643a;border-radius:20px;padding:15px;box-shadow:inset 0 0 0 3px #d8b477,0 5px #6c482e;overflow:hidden}
+.scene{display:flex;justify-content:space-between;align-items:end;min-height:110px;padding:0 8px 12px}.house{font-size:66px;filter:drop-shadow(2px 3px #557c3c)}.barn{font-size:54px}.sign{background:#fff4d5;border:2px solid #a87940;border-radius:12px;padding:7px 10px;font-weight:900;font-size:13px}
+.plots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.plot{min-height:105px;background:linear-gradient(#9a653d,#75472e);border:3px solid #e5bd7a;border-radius:13px;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px;cursor:pointer;box-shadow:0 3px #54351f}
+.plot .emoji{font-size:31px;line-height:1.25}.plot strong{font-size:12px}.plot small{font-size:10px;color:#fff4c8}.plot.ready{background:linear-gradient(#68a83d,#397a35);animation:pulse 1.8s infinite}.plot.locked{opacity:.55;background:#776b5d}
+@keyframes pulse{50%{filter:brightness(1.14)}}
+.panel{margin-top:12px;background:#fff8e7;border:3px solid #d6a95a;border-radius:17px;padding:12px}.panel h2{margin:0 0 8px;color:#397c39;font-size:17px}.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.item{background:white;border:2px solid #ead39b;border-radius:12px;padding:9px;text-align:center}.item .emoji{font-size:27px}.item b{display:block;font-size:13px}.item small{display:block;margin:3px 0 7px}.item button{width:100%;font-size:12px;padding:8px 4px}
+footer{text-align:center;padding:18px;font-size:11px;color:#315c32}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#294f2e;color:white;padding:10px 16px;border-radius:30px;box-shadow:0 3px 12px #0004;opacity:0;pointer-events:none;transition:.2s;z-index:9}#toast.show{opacity:1}
+@media(min-width:700px){.plots{grid-template-columns:repeat(5,1fr)}.plot{min-height:125px}.scene{min-height:150px}.house{font-size:90px}.barn{font-size:75px}}
+@media(max-width:390px){.plots{gap:6px}.plot{min-height:92px}.plot .emoji{font-size:26px}.shop{grid-template-columns:repeat(2,1fr)}.logo{font-size:19px}}
+</style></head>
+<body>
+<header><div class="logo">🌻 Vila Feliz</div><div class="stats"><div class="pill">🪙 <span id="coins">120</span></div><div class="pill">⭐ Nv. <span id="level">1</span></div><div class="pill">🌾 <span id="xp">0</span> XP</div></div></header>
+<main>
+<section class="welcome"><h1>Bom dia, fazendeiro(a)!</h1><p>Sua vila está crescendo. Plante, espere amadurecer e colha para ganhar moedas e experiência.</p></section>
+<div class="toolbar"><button class="btn primary" onclick="showTab('farm')">🌱 Minha fazenda</button><button class="btn" onclick="showTab('shop')">🛒 Loja</button><button class="btn" onclick="showTab('profile')">👤 Minha conta</button></div>
+<section id="farmTab">
+<div class="farm"><div class="scene"><div class="house">🏡</div><div class="sign">Fazendinha do(a) jogador<br>🌳 Bem-vindo!</div><div class="barn">🐓</div></div><div class="plots" id="plots"></div></div>
+<div class="panel"><h2>📋 Tarefas de hoje</h2><div id="tasks">Plante sua primeira semente e comece a construir sua vila!</div></div>
+</section>
+<section id="shopTab" class="panel" hidden><h2>🛒 Loja de sementes</h2><div class="shop" id="shop"></div></section>
+<section id="profileTab" class="panel" hidden><h2>👤 Conta e backup</h2><p><b>Modo protótipo:</b> seu progresso está salvo neste navegador neste aparelho.</p><p>O cadastro online e a sincronização entre celular e computador serão ativados na próxima etapa, com conta segura e banco de dados na nuvem.</p><button class="btn" onclick="exportSave()">⬇️ Baixar backup local</button> <button class="btn" onclick="document.getElementById('restore').click()">⬆️ Restaurar backup</button><input id="restore" type="file" accept="application/json" hidden onchange="importSave(event)"></section>
+<div class="panel"><h2>🏘️ Próxima expansão</h2><p id="next">Junte moedas e experiência para liberar mais espaço para plantar.</p></div>
+</main><footer>Vila Feliz • Protótipo inicial • Seu progresso fica salvo automaticamente neste aparelho.</footer><div id="toast"></div>
+<script>
+const crops=[
+{id:'trigo',name:'Trigo',emoji:'🌾',seed:5,reward:11,xp:3,time:30},
+{id:'cenoura',name:'Cenoura',emoji:'🥕',seed:9,reward:19,xp:5,time:90},
+{id:'milho',name:'Milho',emoji:'🌽',seed:15,reward:31,xp:8,time:180},
+{id:'morango',name:'Morango',emoji:'🍓',seed:24,reward:49,xp:12,time:300},
+{id:'abobora',name:'Abóbora',emoji:'🎃',seed:38,reward:78,xp:18,time:600},
+{id:'tomate',name:'Tomate',emoji:'🍅',seed:55,reward:112,xp:25,time:900}
+];
+const fresh=()=>({coins:120,xp:0,level:1,plots:Array.from({length:8},(_,i)=>({unlocked:i<4,crop:null,readyAt:0})),harvests:0});
+let game=JSON.parse(localStorage.getItem('vilaFelizSave')||'null')||fresh();
+function save(){localStorage.setItem('vilaFelizSave',JSON.stringify(game));render()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function plant(i,id){let p=game.plots[i],c=crops.find(x=>x.id===id);if(!p.unlocked||p.crop)return;if(game.coins<c.seed)return toast('Moedas insuficientes!');game.coins-=c.seed;p.crop=id;p.readyAt=Date.now()+c.time*1000;save();toast(c.name+' plantado!')}
+function harvest(i){let p=game.plots[i];if(!p.crop)return;let c=crops.find(x=>x.id===p.crop);if(Date.now()<p.readyAt)return toast('Ainda está crescendo!');game.coins+=c.reward;game.xp+=c.xp;game.harvests++;p.crop=null;p.readyAt=0;let newLevel=1+Math.floor(game.xp/35);if(newLevel>game.level){game.level=newLevel;toast('🎉 Subiu para o nível '+newLevel+'!')}else toast('+'+c.reward+' moedas e '+c.xp+' XP!');save()}
+function render(){document.getElementById('coins').textContent=game.coins;document.getElementById('level').textContent=game.level;document.getElementById('xp').textContent=game.xp;
+document.getElementById('plots').innerHTML=game.plots.map((p,i)=>{if(!p.unlocked)return '<button class="plot locked" onclick="unlock('+i+')"><span class="emoji">🔒</span><strong>Expandir</strong><small>🪙 '+(70+i*35)+'</small></button>';if(!p.crop)return '<button class="plot" onclick="openPlant('+i+')"><span class="emoji">🟫</span><strong>Terreno vazio</strong><small>Toque para plantar</small></button>';let c=crops.find(x=>x.id===p.crop),left=Math.max(0,Math.ceil((p.readyAt-Date.now())/1000));return '<button class="plot '+(left===0?'ready':'')+'" onclick="'+(left===0?'harvest('+i+')':'waitPlot('+i+')')+'"><span class="emoji">'+(left===0?c.emoji+'✨':'🌱')+'</span><strong>'+(left===0?'Pronto: '+c.name:c.name+' crescendo')+'</strong><small>'+(left===0?'Toque para colher':fmt(left))+'</small></button>'}).join('');
+document.getElementById('shop').innerHTML=crops.map(c=>'<div class="item"><div class="emoji">'+c.emoji+'</div><b>'+c.name+'</b><small>🪙 '+c.seed+' • Colhe: '+fmt(c.time)+'</small><button class="btn primary" onclick="chooseCrop(\''+c.id+'\')">Plantar</button></div>').join('');
+document.getElementById('tasks').textContent='Colheitas realizadas: '+game.harvests+' • Plante e colha para subir de nível.';
+document.getElementById('next').textContent='Nível '+game.level+' • '+(game.level<3?'Continue colhendo para desbloquear novas áreas.':'Sua vila está ficando grande! Novas construções chegarão nas próximas atualizações.')}
+function fmt(s){return s>=60?Math.floor(s/60)+' min '+(s%60? s%60+' s':''):s+' s'}
+let selected=null;function openPlant(i){selected=i;showTab('shop');toast('Escolha uma semente na loja.')}function chooseCrop(id){if(selected===null){selected=game.plots.findIndex(p=>p.unlocked&&!p.crop);if(selected<0)return toast('Não há terrenos vazios!')}plant(selected,id);selected=null;showTab('farm')}
+function waitPlot(i){let p=game.plots[i];toast('Falta '+fmt(Math.max(0,Math.ceil((p.readyAt-Date.now())/1000)))+' para colher.')}
+function unlock(i){let cost=70+i*35;if(game.coins<cost)return toast('Você precisa de '+cost+' moedas.');game.coins-=cost;game.plots[i].unlocked=true;save();toast('Novo terreno liberado!')}
+function showTab(tab){for(let x of ['farm','shop','profile'])document.getElementById(x+'Tab').hidden=x!==tab+'Tab';}
+function exportSave(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(game)],{type:'application/json'}));a.href=u;a.download='vila-feliz-backup.json';a.click();URL.revokeObjectURL(u)}
+function importSave(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.plots)||typeof d.coins!=='number')throw 0;game=d;save();toast('Backup restaurado!')}catch{toast('Arquivo de backup inválido.')}};r.readAsText(f)}
+render();setInterval(()=>{if(game.plots.some(p=>p.crop&&Date.now()>=p.readyAt))render()},1000);
+</script></body></html>
